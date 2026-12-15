@@ -12,7 +12,10 @@ const select = $<HTMLSelectElement>('#rate-select');
 const custom = $<HTMLInputElement>('#custom-rate');
 const detail = $('#rate-detail');
 const errorEl = $('#error');
-const table = $('#result');
+const tbody = $('#result tbody');
+const priceEl = $('#price');
+const marginEl = $('#margin');
+const bar = $('#bar');
 
 const kes = (n: number) =>
   'KES ' + n.toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -66,32 +69,65 @@ function render(): void {
   try {
     const r = calculateCost(input);
     errorEl.hidden = true;
-    const rows: [string, number, string?][] = [
-      ['Filament', r.filament],
-      [`Electricity (${r.energyKwh.toFixed(3)} kWh)`, r.electricity],
-      ['Machine wear', r.machineWear],
-      ['Failure margin', r.failureMargin],
-      ['Labour', r.labour],
-      ['Total cost', r.totalCost],
-      ['Markup', r.markup],
-      ['Selling price', r.sellingPrice, 'total'],
+    priceEl.textContent = kes(r.sellingPrice);
+    marginEl.textContent = r.sellingPrice > 0 ? `Profit ${kes(r.markup)} on a cost of ${kes(r.totalCost)}` : '';
+
+    // [label, value, colour var] - parts that make up the total cost
+    const parts: [string, number, string][] = [
+      ['Filament', r.filament, '--c1'],
+      [`Electricity (${r.energyKwh.toFixed(3)} kWh)`, r.electricity, '--c2'],
+      ['Machine wear', r.machineWear, '--c3'],
+      ['Failure margin', r.failureMargin, '--c4'],
+      ['Labour', r.labour, '--c5'],
     ];
-    table.replaceChildren(
-      ...rows.map(([label, value, cls]) => {
-        const tr = document.createElement('tr');
-        if (cls) tr.className = cls;
-        const a = document.createElement('td');
-        a.textContent = label;
-        const b = document.createElement('td');
-        b.textContent = kes(value);
-        tr.append(a, b);
-        return tr;
+    const pct = (v: number) => (r.totalCost > 0 ? Math.round((v / r.totalCost) * 100) : 0);
+
+    bar.replaceChildren(
+      ...parts.filter(([, v]) => v > 0).map(([, v, c]) => {
+        const seg = document.createElement('span');
+        seg.style.flexGrow = String(v);
+        seg.style.background = `var(${c})`;
+        return seg;
       }),
     );
-  } catch (e) {
+
+    const row = (label: string, value: number, colour?: string, share?: number, cls?: string) => {
+      const tr = document.createElement('tr');
+      if (cls) tr.className = cls;
+      const a = document.createElement('td');
+      if (colour) {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = `var(${colour})`;
+        dot.setAttribute('aria-hidden', 'true');
+        a.append(dot);
+      }
+      a.append(label);
+      const b = document.createElement('td');
+      b.textContent = kes(value);
+      if (share !== undefined) {
+        const s = document.createElement('span');
+        s.className = 'pct';
+        s.textContent = `${share}%`;
+        b.append(s);
+      }
+      tr.append(a, b);
+      return tr;
+    };
+
+    tbody.replaceChildren(
+      ...parts.map(([l, v, c]) => row(l, v, c, pct(v))),
+      row('Total cost', r.totalCost, undefined, undefined, 'sum'),
+      row('Markup', r.markup),
+      row('Selling price', r.sellingPrice, undefined, undefined, 'sum'),
+    );
+  } catch {
     errorEl.hidden = false;
     errorEl.textContent = 'Enter valid, non-negative numbers in every required field.';
-    table.replaceChildren();
+    priceEl.textContent = '-';
+    marginEl.textContent = '';
+    bar.replaceChildren();
+    tbody.replaceChildren();
   }
 }
 
