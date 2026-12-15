@@ -1,0 +1,14 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { margin-bottom: .25rem; }
+.sub, .hint, footer { color: GrayText; font-size: .9rem; }
+fieldset { margin: 1rem 0; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: .5rem; }
+label { display: block; margin: .6rem 0; }
+input, select { display: block; width: 100%; box-sizing: border-box; padding: .45rem; margin-top: .2rem; font: inherit; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: .4rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; font-size: 1.15rem; border-bottom: 0; }
+.error { color: #c0392b; }
+.warn { color: #b9770e; }

@@ -1,0 +1,26 @@
+{
+  "_note": "UNVERIFIED starting figures compiled from press reports of EPRA/KPLC schedules. Always confirm against the official sources in `sources` before relying on them. Components are KES per kWh before VAT; VAT is applied to their sum. A component of 0 with a note means no figure was found, not that the charge is zero.",
+  "sources": [
+    { "label": "EPRA – tariffs", "url": "https://www.epra.go.ke/" },
+    { "label": "Stima Tracker", "url": "https://stimatracker.com" }
+  ],
+  "vatRate": 0.16,
+  "rates": [
+    {
+      "id": "2026-10-domestic-indicative",
+      "label": "Domestic ordinary (indicative), Oct 2026",
+      "effectiveDate": "2026-10-01",
+      "verified": false,
+      "components": {
+        "baseRate": 16.5,
+        "fuelEnergyCost": 3.22,
+        "forex": 0.87,
+        "inflation": 0.46,
+        "warma": 0.0134,
+        "erc": 0,
+        "rep": 0
+      },
+      "notes": "Base 16.50 is the reported DC2 band (DC1 lifeline reported as 12.14 or 14.00 - sources conflict). Fuel, forex and WARMA reported for Oct 2026; inflation figure is from an undated report. ERC and REP levy amounts not found - set to 0, confirm and fill in."
+    }
+  ]
+}

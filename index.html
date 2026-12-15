@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Print Cost Calculator (KES)</title>
+  <meta name="description" content="Open-source 3D print cost calculator in KES with KPLC electricity rates." />
+</head>
+<body>
+  <main>
+    <h1>3D Print Cost Calculator</h1>
+    <p class="sub">All amounts in KES. Runs entirely in your browser.</p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Print</legend>
+        <label>Filament price per kg <input name="filamentPricePerKg" type="number" min="0" step="any" value="2500" required /></label>
+        <label>Grams used <input name="gramsUsed" type="number" min="0" step="any" value="100" required /></label>
+        <label>Print hours <input name="printHours" type="number" min="0" step="any" value="4" required /></label>
+        <label>Printer wattage (W) <input name="printerWatts" type="number" min="0" step="any" value="120" required /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Electricity</legend>
+        <label>Tariff
+          <select id="rate-select"></select>
+        </label>
+        <p id="rate-detail" class="hint"></p>
+        <label>Your own KES per kWh (overrides the tariff)
+          <input id="custom-rate" type="number" min="0" step="any" placeholder="leave blank to use tariff" />
+        </label>
+        <p class="hint">Check current figures:
+          <span id="rate-links"></span>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Optional</legend>
+        <label>Machine wear per hour <input name="machineWearPerHour" type="number" min="0" step="any" /></label>
+        <label>Failure margin (%) <input name="failureMarginPercent" type="number" min="0" step="any" /></label>
+        <label>Labour time (minutes) <input name="labourMinutes" type="number" min="0" step="any" /></label>
+        <label>Labour rate per hour <input name="labourRatePerHour" type="number" min="0" step="any" /></label>
+        <label>Markup (%) <input name="markupPercent" type="number" min="0" step="any" /></label>
+      </fieldset>
+    </form>
+
+    <section aria-live="polite">
+      <h2>Cost breakdown</h2>
+      <p id="error" class="error" hidden></p>
+      <table id="result"></table>
+    </section>
+
+    <footer>MIT licensed. Rates are indicative only; verify with the sources above.</footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

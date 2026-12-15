@@ -1,0 +1,20 @@
+{
+  "name": "3d-print-cost-calculator",
+  "version": "0.1.0",
+  "description": "Open-source 3D print cost calculator for Kenya (KES), with KPLC/EPRA electricity rates.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}
