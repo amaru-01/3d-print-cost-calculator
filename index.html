@@ -3,55 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>3D Print Cost Calculator (KES)</title>
   <meta name="description" content="Open-source 3D print cost calculator in KES with KPLC electricity rates." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%230b1220' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M7 11l9 5 9-5M16 16v10' fill='none' stroke='%230b1220' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
 </head>
 <body>
-  <main>
-    <h1>3D Print Cost Calculator</h1>
-    <p class="sub">All amounts in KES. Runs entirely in your browser.</p>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="top">
+    <div class="wrap brand">
+      <svg class="logo" viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="var(--accent)" />
+        <path d="M16 6l9 5v10l-9 5-9-5V11z M7 11l9 5 9-5 M16 16v10" fill="none" stroke="var(--on-accent)" stroke-width="2.2" stroke-linejoin="round" />
+      </svg>
+      <div>
+        <h1>Print Cost Calculator</h1>
+        <p class="sub">Price a 3D print in KES. Runs in your browser; nothing is sent anywhere.</p>
+      </div>
+    </div>
+  </header>
 
-    <form id="form" novalidate>
-      <fieldset>
+  <main class="wrap layout">
+    <form id="form" novalidate aria-label="Print details">
+      <fieldset class="card">
         <legend>Print</legend>
-        <label>Filament price per kg <input name="filamentPricePerKg" type="number" min="0" step="any" value="2500" required /></label>
-        <label>Grams used <input name="gramsUsed" type="number" min="0" step="any" value="100" required /></label>
-        <label>Print hours <input name="printHours" type="number" min="0" step="any" value="4" required /></label>
-        <label>Printer wattage (W) <input name="printerWatts" type="number" min="0" step="any" value="120" required /></label>
+        <div class="grid">
+          <label>Filament price <span class="unit">KES / kg</span>
+            <input name="filamentPricePerKg" type="number" inputmode="decimal" min="0" step="any" value="2500" required /></label>
+          <label>Filament used <span class="unit">grams</span>
+            <input name="gramsUsed" type="number" inputmode="decimal" min="0" step="any" value="100" required /></label>
+          <label>Print time <span class="unit">hours</span>
+            <input name="printHours" type="number" inputmode="decimal" min="0" step="any" value="4" required /></label>
+          <label>Printer power <span class="unit">watts</span>
+            <input name="printerWatts" type="number" inputmode="decimal" min="0" step="any" value="120" required /></label>
+        </div>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="card">
         <legend>Electricity</legend>
         <label>Tariff
           <select id="rate-select"></select>
         </label>
         <p id="rate-detail" class="hint"></p>
-        <label>Your own KES per kWh (overrides the tariff)
-          <input id="custom-rate" type="number" min="0" step="any" placeholder="leave blank to use tariff" />
+        <label>Your own rate <span class="unit">KES / kWh, overrides the tariff</span>
+          <input id="custom-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Leave blank to use the tariff" />
         </label>
-        <p class="hint">Check current figures:
-          <span id="rate-links"></span>
-        </p>
+        <p class="hint">Check current figures: <span id="rate-links"></span></p>
       </fieldset>
 
-      <fieldset>
-        <legend>Optional</legend>
-        <label>Machine wear per hour <input name="machineWearPerHour" type="number" min="0" step="any" /></label>
-        <label>Failure margin (%) <input name="failureMarginPercent" type="number" min="0" step="any" /></label>
-        <label>Labour time (minutes) <input name="labourMinutes" type="number" min="0" step="any" /></label>
-        <label>Labour rate per hour <input name="labourRatePerHour" type="number" min="0" step="any" /></label>
-        <label>Markup (%) <input name="markupPercent" type="number" min="0" step="any" /></label>
-      </fieldset>
+      <details class="card" open>
+        <summary>Optional extras</summary>
+        <div class="grid">
+          <label>Machine wear <span class="unit">KES / hour</span>
+            <input name="machineWearPerHour" type="number" inputmode="decimal" min="0" step="any" /></label>
+          <label>Failure margin <span class="unit">%</span>
+            <input name="failureMarginPercent" type="number" inputmode="decimal" min="0" step="any" /></label>
+          <label>Labour time <span class="unit">minutes</span>
+            <input name="labourMinutes" type="number" inputmode="decimal" min="0" step="any" /></label>
+          <label>Labour rate <span class="unit">KES / hour</span>
+            <input name="labourRatePerHour" type="number" inputmode="decimal" min="0" step="any" /></label>
+          <label>Markup <span class="unit">%</span>
+            <input name="markupPercent" type="number" inputmode="decimal" min="0" step="any" /></label>
+        </div>
+      </details>
     </form>
 
-    <section aria-live="polite">
-      <h2>Cost breakdown</h2>
-      <p id="error" class="error" hidden></p>
-      <table id="result"></table>
+    <section id="results" class="card result" aria-labelledby="res-h" tabindex="-1">
+      <h2 id="res-h">Selling price</h2>
+      <p id="price" class="price" aria-live="polite">KES 0.00</p>
+      <p id="margin" class="hint"></p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div id="bar" class="bar" role="img" aria-label="Share of total cost"></div>
+      <table id="result">
+        <caption class="sr">Cost breakdown</caption>
+        <tbody></tbody>
+      </table>
     </section>
-
-    <footer>MIT licensed. Rates are indicative only; verify with the sources above.</footer>
   </main>
+
+  <footer class="wrap">MIT licensed · rates are indicative, verify with the sources above.</footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
