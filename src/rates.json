@@ -1,11 +1,77 @@
 {
-  "_note": "UNVERIFIED starting figures compiled from press reports of EPRA/KPLC schedules. Always confirm against the official sources in `sources` before relying on them. Components are KES per kWh before VAT; VAT is applied to their sum. A component of 0 with a note means no figure was found, not that the charge is zero.",
+  "_note": "UNVERIFIED starting figures compiled from press reports of EPRA/KPLC schedules. Always confirm against the official sources in `sources` before relying on them. Components are KES per kWh before VAT; VAT is applied to their sum. A component of 0 with a note means no figure was found, not that the charge is zero. Per-figure provenance for the Dec 2026 entry is in `figureSources`; none of it is from an EPRA notice read directly.",
   "sources": [
-    { "label": "EPRA – tariffs", "url": "https://www.epra.go.ke/" },
-    { "label": "Stima Tracker", "url": "https://stimatracker.com" }
+    {
+      "label": "EPRA – tariffs",
+      "url": "https://www.epra.go.ke/"
+    },
+    {
+      "label": "Stima Tracker",
+      "url": "https://stimatracker.com"
+    }
   ],
   "vatRate": 0.16,
   "rates": [
+    {
+      "id": "2026-12-domestic-press-reported",
+      "label": "Domestic ordinary (press-reported), Dec 2026",
+      "effectiveDate": "2026-12-01",
+      "verified": false,
+      "components": {
+        "baseRate": 16.5,
+        "fuelEnergyCost": 3.51,
+        "forex": 0.8871,
+        "inflation": 0.46,
+        "warma": 0.0131,
+        "erc": 0,
+        "rep": 0
+      },
+      "figureSources": {
+        "baseRate": {
+          "source": "EPRA Energy & Petroleum Statistics Report 2026 (as summarised by a web search; PDF not opened): 30-100 kWh band 16.50",
+          "url": "https://www.epra.go.ke/sites/default/files/2026-09/Energy%20&%20Petroleum%20Statistics%20Report%202026.pdf",
+          "date": "FY2025/26 report",
+          "officialNotice": false
+        },
+        "fuelEnergyCost": {
+          "source": "Press reports of EPRA Gazette notice dated 11 Dec 2026 (People Daily): 3.51 KES/kWh",
+          "url": "https://peopledaily.digital/business/epra-sets-december-electricity-adjustments-at-ksh4-3971-per-unit",
+          "date": "2026-12-11",
+          "officialNotice": false
+        },
+        "forex": {
+          "source": "Press reports of EPRA Gazette notice dated 11 Dec 2026 (People Daily): 0.8871 KES/kWh (fuel + forex = 4.3971)",
+          "url": "https://peopledaily.digital/business/epra-sets-december-electricity-adjustments-at-ksh4-3971-per-unit",
+          "date": "2026-12-11",
+          "officialNotice": false
+        },
+        "inflation": {
+          "source": "EPRA Energy & Petroleum Statistics Report 2026 (via web search summary): 0.46 KES/kWh for Jan-Jun; period not confirmed as current",
+          "url": "https://www.epra.go.ke/sites/default/files/2026-09/Energy%20&%20Petroleum%20Statistics%20Report%202026.pdf",
+          "date": "FY2025/26 report",
+          "officialNotice": false
+        },
+        "warma": {
+          "source": "Press report of the same Gazette: WRMA/WARMA levy 1.31 cents/kWh, said to apply to November 2026 meter readings (not confirmed for December)",
+          "url": "https://thekenyatimes.com/business/token-prices-to-go-up-as-epra-increases-electricity-charges/",
+          "date": "2026-12",
+          "officialNotice": false
+        },
+        "erc": {
+          "source": "No figure found",
+          "url": null,
+          "date": null,
+          "officialNotice": false
+        },
+        "rep": {
+          "source": "No figure found",
+          "url": null,
+          "date": null,
+          "officialNotice": false
+        }
+      },
+      "notes": "UNVERIFIED. Fuel and forex come from press reports of the 11 Dec 2026 EPRA Gazette notice; the notice itself was not found on epra.go.ke. Base 16.50 and inflation 0.46 come from a search summary of EPRA's statistics report, not from a tariff notice. WARMA 0.0131 is reported for November readings. ERC and REP are 0 because no figure was found, not because the charge is zero. The 16% VAT rate in this file has no source checked."
+    },
     {
       "id": "2026-10-domestic-indicative",
       "label": "Domestic ordinary (indicative), Oct 2026",
