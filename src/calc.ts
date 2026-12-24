@@ -17,6 +17,8 @@ export interface TariffRate {
   verified: boolean;
   components: RateComponents;
   notes?: string;
+  /** Where each component came from; url/date are null when no figure was found. */
+  figureSources?: Record<keyof RateComponents, { source: string; url: string | null; date: string | null; officialNotice: boolean }>;
 }
 
 export interface CostInput {

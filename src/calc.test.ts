@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateCost, tariffPerKwh } from './calc';
+import { calculateCost, tariffPerKwh, type TariffRate } from './calc';
 
 const base = {
   filamentPricePerKg: 2500,
@@ -80,5 +80,26 @@ describe('tariffPerKwh', () => {
       0,
     );
     expect(t.total).toBe(10);
+  });
+});
+
+describe('rates.json', () => {
+  it('documents a source for every component of every rate', async () => {
+    const { default: data } = await import('./rates.json');
+    for (const r of data.rates as TariffRate[]) {
+      if (!r.figureSources) continue;
+      for (const k of Object.keys(r.components) as (keyof typeof r.components)[]) {
+        expect(r.figureSources[k], `${r.id}.${String(k)}`).toBeDefined();
+      }
+    }
+  });
+
+  it('keeps unconfirmed rates flagged unverified', async () => {
+    const { default: data } = await import('./rates.json');
+    for (const r of data.rates as TariffRate[]) {
+      if (r.figureSources && Object.values(r.figureSources).some((f: { officialNotice: boolean }) => !f.officialNotice)) {
+        expect(r.verified, r.id).toBe(false);
+      }
+    }
   });
 });
